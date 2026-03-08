@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voyager MQTT Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="layout">
+    <section class="panel hero">
+      <h1>Voyager Dashboard</h1>
+      <p>Monitoreo en tiempo real via MQTT con almacenamiento local SQLite.</p>
+      <div class="status-row">
+        <div id="mqtt-dot" class="dot off"></div>
+        <span id="mqtt-status">MQTT: desconectado</span>
+        <span id="last-update">Sin datos</span>
+      </div>
+    </section>
+
+    <section class="cards">
+      <article class="metric panel">
+        <h2>Radiacion Solar</h2>
+        <p id="apogRad" class="value">--</p>
+      </article>
+      <article class="metric panel">
+        <h2>Temperatura</h2>
+        <p id="dhtTemp" class="value">--</p>
+      </article>
+      <article class="metric panel">
+        <h2>Humedad Relativa</h2>
+        <p id="dhtHr" class="value">--</p>
+      </article>
+      <article class="metric panel">
+        <h2>Presion Atmosferica</h2>
+        <p id="bmpPres" class="value">--</p>
+      </article>
+    </section>
+
+    <section class="charts-grid">
+      <article class="panel chart-panel"><canvas id="chart-apogRad"></canvas></article>
+      <article class="panel chart-panel"><canvas id="chart-dhtTemp"></canvas></article>
+      <article class="panel chart-panel"><canvas id="chart-dhtHr"></canvas></article>
+      <article class="panel chart-panel"><canvas id="chart-bmpPres"></canvas></article>
+    </section>
+
+    <details class="panel" open>
+      <summary>BMS (STATUS)</summary>
+      <article class="chart-panel"><canvas id="chart-bms-status"></canvas></article>
+    </details>
+
+    <section class="panel form-panel">
+      <h2>Configuracion</h2>
+      <form id="settings-form">
+        <div class="grid-2">
+          <label>Broker host<input name="mqtt_host" required></label>
+          <label>Broker port<input name="mqtt_port" type="number" min="1" max="65535" required></label>
+          <label>Usuario MQTT<input name="mqtt_username"></label>
+          <label>Password MQTT<input name="mqtt_password" type="password"></label>
+          <label>User ID Voyager<input name="mqtt_user_id" placeholder="ej: 123456789012345"></label>
+          <label>Topic pattern<input name="mqtt_topic_pattern" placeholder="ej: /+/DATA/+"></label>
+          <label>Base topic DATA<input name="mqtt_data_base_topic" placeholder="/DATA"></label>
+          <label>Base topic CONFIG<input name="mqtt_config_base_topic" placeholder="/CONFIG"></label>
+          <label>Refresh (segundos)<input name="ui_refresh_seconds" type="number" min="2" max="3600"></label>
+          <label>Horas de grafica<input name="ui_chart_hours" type="number" min="1" max="168"></label>
+          <label>Fondo<input name="ui_background" type="color"></label>
+          <label>Superficie<input name="ui_surface" type="color"></label>
+          <label>Acento<input name="ui_accent" type="color"></label>
+        </div>
+        <button type="submit">Guardar y reconectar MQTT</button>
+      </form>
+    </section>
+
+    <details class="panel config-panel" open>
+      <summary>Interfaz CONFIG (topic /CONFIG)</summary>
+      <p id="config-status" class="config-status">Cargando parametros CONFIG...</p>
+      <div id="config-params-grid" class="config-params-grid"></div>
+      <div class="config-actions">
+        <button id="config-refresh-btn" type="button" class="button-secondary">Recargar parametros</button>
+        <a href="/unixtime-tool" target="_blank" rel="noopener noreferrer" class="button-secondary button-link">Herramienta unixtime/NTP</a>
+        <button id="config-publish-btn" type="button">Publicar cambios al broker</button>
+      </div>
+    </details>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

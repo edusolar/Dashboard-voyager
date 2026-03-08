@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Herramienta unixtime/NTP</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="layout">
+    <section class="panel hero">
+      <h1>Herramienta unixtime vs NTP</h1>
+      <p>Comparacion y correccion de fecha/hora del parametro <code>CONFIG/unixtime</code>.</p>
+      <div class="status-row">
+        <div id="time-dot" class="dot off"></div>
+        <span id="time-status">Esperando estado...</span>
+      </div>
+    </section>
+
+    <section class="panel config-panel">
+      <p id="time-summary" class="config-status">Cargando datos...</p>
+      <div class="grid-2">
+        <label>UserID configurado<input id="field-userid" type="text" readonly></label>
+        <label>Estado comparacion<input id="field-compare-status" type="text" readonly></label>
+        <label>unixtime (topic CONFIG)<input id="field-unixtime" type="text" readonly></label>
+        <label>Hora unixtime UTC<input id="field-unixtime-utc" type="text" readonly></label>
+        <label>NTP unix actual<input id="field-ntp" type="text" readonly></label>
+        <label>Hora NTP UTC<input id="field-ntp-utc" type="text" readonly></label>
+        <label>Delta (segundos)<input id="field-delta" type="text" readonly></label>
+      </div>
+      <div class="config-actions">
+        <button id="refresh-compare-btn" type="button" class="button-secondary">Actualizar comparacion</button>
+        <button id="sync-unixtime-btn" type="button">Sincronizar unixtime con hora actual</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='unixtime_tool.js') }}"></script>
+</body>
+</html>
